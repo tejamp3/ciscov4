@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cisco 40-Day Conquest</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cisco-blue: #049fd9;
+    --cisco-dark: #003366;
+    --cisco-light: #00bceb;
+    --bg: #05080f;
+    --bg2: #0a0f1a;
+    --bg3: #0d1525;
+    --card: #0f1928;
+    --card2: #141e30;
+    --border: #1a2d45;
+    --border2: #0a3d62;
+    --text: #e8f4fd;
+    --text2: #8ab4d4;
+    --text3: #4a7a9b;
+    --green: #00d4aa;
+    --orange: #ff8c42;
+    --red: #ff4757;
+    --yellow: #ffd700;
+    --purple: #9b59b6;
+    --glow: 0 0 20px rgba(4,159,217,0.3);
+    --glow2: 0 0 40px rgba(4,159,217,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(4,159,217,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(4,159,217,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events:none; z-index:0;
+  }
+
+  header {
+    position:relative;
+    background: linear-gradient(135deg, #000d1a 0%, #001533 40%, #002244 100%);
+    border-bottom: 2px solid var(--cisco-blue);
+    padding: 28px 40px 20px;
+    display:flex; align-items:center; gap:24px;
+    box-shadow: 0 4px 40px rgba(4,159,217,0.25);
+    z-index:10;
+  }
+  .cisco-logo { width:64px; height:64px; display:flex; flex-direction:column; align-items:center; gap:3px; flex-shrink:0; }
+  .cisco-bar { background:var(--cisco-blue); border-radius:3px; box-shadow:0 0 8px var(--cisco-blue); }
+  .cisco-bars-row { display:flex; align-items:flex-end; gap:4px; }
+  .cisco-bars-row2 { display:flex; align-items:flex-start; gap:4px; }
+  .header-text h1 { font-family:'Rajdhani',sans-serif; font-size:2.2rem; font-weight:700; color:var(--cisco-blue); text-shadow:0 0 20px rgba(4,159,217,0.5); letter-spacing:2px; line-height:1; }
+  .header-text p { color:var(--text2); font-family:'Share Tech Mono',monospace; font-size:0.75rem; letter-spacing:3px; margin-top:4px; }
+  .header-stats { margin-left:auto; display:flex; gap:24px; }
+  .hstat { text-align:center; background:rgba(4,159,217,0.08); border:1px solid var(--border2); border-radius:8px; padding:8px 18px; }
+  .hstat-num { font-family:'Rajdhani',sans-serif; font-size:1.8rem; font-weight:700; color:var(--cisco-blue); line-height:1; }
+  .hstat-label { font-size:0.65rem; letter-spacing:2px; color:var(--text3); text-transform:uppercase; }
+
+  .container { display:grid; grid-template-columns:1fr 340px; gap:24px; padding:24px 32px; max-width:1600px; margin:0 auto; position:relative; z-index:1; }
+  .main-col { display:flex; flex-direction:column; gap:20px; }
+  .side-col { display:flex; flex-direction:column; gap:20px; }
+
+  .quote-banner { background:linear-gradient(135deg,rgba(4,159,217,0.12),rgba(0,33,66,0.4)); border:1px solid rgba(4,159,217,0.3); border-left:4px solid var(--cisco-blue); border-radius:0 10px 10px 0; padding:16px 24px; font-style:italic; color:var(--text2); font-size:0.95rem; position:relative; overflow:hidden; }
+  .quote-banner::after { content:'"'; position:absolute; right:20px; top:-10px; font-size:6rem; color:rgba(4,159,217,0.08); font-family:'Rajdhani',sans-serif; }
+  .quote-author { margin-top:6px; font-size:0.75rem; color:var(--cisco-blue); font-family:'Share Tech Mono',monospace; font-style:normal; letter-spacing:1px; }
+
+  .phase-nav { display:flex; gap:8px; flex-wrap:wrap; }
+  .phase-btn { background:var(--card); border:1px solid var(--border); border-radius:6px; color:var(--text3); font-family:'Rajdhani',sans-serif; font-size:0.9rem; font-weight:600; letter-spacing:1px; padding:8px 18px; cursor:pointer; transition:all 0.2s; }
+  .phase-btn:hover { border-color:var(--cisco-blue); color:var(--cisco-blue); }
+  .phase-btn.active { background:rgba(4,159,217,0.15); border-color:var(--cisco-blue); color:var(--cisco-blue); box-shadow:0 0 12px rgba(4,159,217,0.2); }
+
+  .day-card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:border-color 0.2s; margin-bottom:12px; }
+  .day-card:hover { border-color:var(--border2); }
+  .day-card.completed { border-color:rgba(0,212,170,0.4); }
+  .day-card.has-rollovers { border-color:rgba(255,140,66,0.35); }
+
+  .day-header { display:flex; align-items:center; gap:16px; padding:14px 20px; background:var(--card2); cursor:pointer; border-bottom:1px solid var(--border); transition:background 0.2s; }
+  .day-header:hover { background:rgba(4,159,217,0.06); }
+  .day-num { font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; color:var(--cisco-blue); min-width:60px; line-height:1; }
+  .day-num span { display:block; font-size:0.6rem; color:var(--text3); letter-spacing:2px; font-family:'Share Tech Mono',monospace; }
+  .day-title { flex:1; font-weight:600; font-size:1rem; color:var(--text); }
+  .day-meta { display:flex; align-items:center; gap:12px; }
+  .day-progress-ring { width:44px; height:44px; flex-shrink:0; }
+  .day-progress-ring circle { fill:none; stroke-width:3; transform:rotate(-90deg); transform-origin:50% 50%; }
+  .ring-bg { stroke:var(--border); }
+  .ring-fill { stroke:var(--green); stroke-linecap:round; transition:stroke-dashoffset 0.4s ease; }
+  .ring-text { font-family:'Rajdhani',sans-serif; font-size:10px; fill:var(--text2); dominant-baseline:middle; text-anchor:middle; }
+  .day-chevron { color:var(--text3); font-size:1rem; transition:transform 0.25s; }
+  .day-card.open .day-chevron { transform:rotate(180deg); }
+  .day-card.completed .day-num { color:var(--green); }
+
+  /* ROLLOVER BANNER on day header */
+  .rollover-badge { display:inline-flex; align-items:center; gap:5px; background:rgba(255,140,66,0.15); border:1px solid rgba(255,140,66,0.4); border-radius:4px; padding:2px 8px; font-size:0.65rem; letter-spacing:1px; color:var(--orange); font-family:'Share Tech Mono',monospace; margin-left:8px; flex-shrink:0; }
+
+  .day-body { display:none; padding:0; }
+  .day-card.open .day-body { display:block; }
+
+  .blocks-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:0; }
+  .block-section { padding:18px 20px; border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .block-section:last-child { border-right:none; }
+  .block-label { display:flex; align-items:center; gap:8px; font-family:'Rajdhani',sans-serif; font-size:0.75rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--text3); margin-bottom:12px; }
+  .block-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+  .dot-net { background:var(--cisco-blue); box-shadow:0 0 6px var(--cisco-blue); }
+  .dot-dsa { background:var(--orange); box-shadow:0 0 6px var(--orange); }
+  .dot-rev { background:var(--purple); box-shadow:0 0 6px var(--purple); }
+  .dot-comm { background:var(--yellow); box-shadow:0 0 6px var(--yellow); }
+  .dot-apt { background:var(--red); box-shadow:0 0 6px var(--red); }
+
+  .task-item { display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+  .task-item:last-child { border-bottom:none; }
+  .task-check { width:18px; height:18px; border:2px solid var(--border2); border-radius:4px; appearance:none; -webkit-appearance:none; cursor:pointer; flex-shrink:0; margin-top:2px; background:transparent; position:relative; transition:all 0.2s; }
+  .task-check:checked { background:var(--green); border-color:var(--green); }
+  .task-check:checked::after { content:'✓'; position:absolute; top:-2px; left:2px; color:#000; font-size:12px; font-weight:700; }
+  .task-check:hover { border-color:var(--cisco-blue); }
+  .task-content { flex:1; display:flex; flex-direction:column; gap:5px; }
+  .task-text { font-size:0.875rem; color:var(--text2); line-height:1.4; }
+  .task-check:checked ~ .task-content .task-text { text-decoration:line-through; color:var(--text3); }
+  .task-resource { display:inline-flex; align-items:center; gap:5px; align-self:flex-start; background:rgba(4,159,217,0.1); border:1px solid rgba(4,159,217,0.25); border-radius:4px; padding:2px 8px 2px 6px; font-size:0.68rem; color:var(--cisco-blue); text-decoration:none; font-family:'Share Tech Mono',monospace; letter-spacing:0.5px; transition:background 0.2s,border-color 0.2s,color 0.2s; white-space:nowrap; }
+  .task-resource::before { content:'↗'; font-size:0.75rem; line-height:1; }
+  .task-resource:hover { background:rgba(4,159,217,0.22); border-color:var(--cisco-blue); color:#fff; text-decoration:none; }
+  .task-check:checked ~ .task-content .task-resource { opacity:0.35; pointer-events:none; }
+
+  /* ROLLED OVER task styles */
+  .task-item.rolled-over { background:rgba(255,140,66,0.05); border-left:3px solid var(--orange); padding-left:8px; border-radius:0 4px 4px 0; margin-bottom:4px; }
+  .task-item.rolled-over .task-text { color:var(--text); }
+  .rollover-tag { display:inline-flex; align-items:center; gap:4px; background:rgba(255,140,66,0.12); border:1px solid rgba(255,140,66,0.3); border-radius:3px; padding:1px 6px; font-size:0.62rem; color:var(--orange); font-family:'Share Tech Mono',monospace; letter-spacing:0.5px; align-self:flex-start; }
+  .task-item.overdue-task { background:rgba(255,71,87,0.06); border-left:3px solid var(--red); padding-left:8px; border-radius:0 4px 4px 0; margin-bottom:4px; }
+  .task-item.overdue-task .task-text { color:var(--text); }
+  .overdue-tag { display:inline-flex; align-items:center; gap:4px; background:rgba(255,71,87,0.12); border:1px solid rgba(255,71,87,0.35); border-radius:3px; padding:1px 6px; font-size:0.62rem; color:var(--red); font-family:'Share Tech Mono',monospace; letter-spacing:0.5px; align-self:flex-start; }
+
+  .block-tip { background:rgba(4,159,217,0.06); border-top:1px solid var(--border); padding:12px 20px; font-size:0.8rem; color:var(--text3); font-family:'Share Tech Mono',monospace; letter-spacing:0.5px; }
+  .block-tip strong { color:var(--cisco-blue); }
+
+  /* ROLLOVER SUMMARY (inside open day body, above blocks) */
+  .rollover-summary {
+    padding: 10px 20px;
+    background: rgba(255,140,66,0.07);
+    border-bottom: 1px solid rgba(255,140,66,0.2);
+    font-size: 0.78rem;
+    color: var(--orange);
+    font-family: 'Share Tech Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .rollover-summary span { color: var(--text2); }
+
+  .side-card { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .side-card-header { background:var(--card2); border-bottom:1px solid var(--border); padding:12px 18px; font-family:'Rajdhani',sans-serif; font-size:0.8rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--cisco-blue); display:flex; align-items:center; gap:8px; }
+  .side-card-body { padding:16px; }
+
+  .calendar-month { text-align:center; font-family:'Rajdhani',sans-serif; font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; }
+  .cal-nav { background:none; border:none; color:var(--text3); cursor:pointer; font-size:1rem; padding:4px 8px; }
+  .cal-nav:hover { color:var(--cisco-blue); }
+  .cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+  .cal-dow { text-align:center; font-size:0.6rem; letter-spacing:1px; color:var(--text3); text-transform:uppercase; padding:2px 0; }
+  .cal-day { aspect-ratio:1; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:0.72rem; font-family:'Share Tech Mono',monospace; cursor:pointer; border:1px solid transparent; transition:all 0.15s; position:relative; }
+  .cal-day.empty { opacity:0; pointer-events:none; }
+  .cal-day.today { border-color:var(--cisco-blue); color:var(--cisco-blue); background:rgba(4,159,217,0.08); }
+  .cal-day.done { background:var(--green); color:#000; font-weight:700; box-shadow:0 0 8px rgba(0,212,170,0.4); }
+  .cal-day.missed { background:rgba(255,71,87,0.15); color:var(--red); border-color:rgba(255,71,87,0.3); }
+  .cal-day:not(.empty):not(.done):not(.missed):hover { border-color:var(--border2); background:rgba(4,159,217,0.06); }
+  .cal-day.past:not(.done):not(.missed) { color:var(--text3); background:rgba(255,255,255,0.02); }
+  .streak-stats { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .streak-stat { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:10px; text-align:center; }
+  .streak-stat-num { font-family:'Rajdhani',sans-serif; font-size:1.5rem; font-weight:700; line-height:1; }
+  .streak-stat-label { font-size:0.6rem; letter-spacing:1.5px; color:var(--text3); text-transform:uppercase; margin-top:2px; }
+  .streak-fire { color:var(--orange); }
+  .streak-best { color:var(--cisco-blue); }
+
+  .tip-list { display:flex; flex-direction:column; gap:8px; }
+  .tip-item { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.04); }
+  .tip-item:last-child { border-bottom:none; }
+  .tip-icon { font-size:1rem; flex-shrink:0; margin-top:1px; }
+  .tip-text { font-size:0.82rem; color:var(--text2); line-height:1.4; }
+
+  .overall-bar { background:var(--border); border-radius:100px; height:8px; overflow:hidden; margin:8px 0; }
+  .overall-fill { height:100%; background:linear-gradient(90deg,var(--cisco-blue),var(--green)); border-radius:100px; transition:width 0.5s ease; box-shadow:0 0 10px rgba(4,159,217,0.5); }
+  .overall-labels { display:flex; justify-content:space-between; font-family:'Share Tech Mono',monospace; font-size:0.7rem; color:var(--text3); }
+
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:var(--bg); }
+  ::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
+  ::-webkit-scrollbar-thumb:hover { background:var(--cisco-blue); }
+
+  .phase-badge { display:inline-block; background:rgba(4,159,217,0.12); border:1px solid rgba(4,159,217,0.25); border-radius:4px; padding:2px 8px; font-size:0.65rem; letter-spacing:1.5px; color:var(--cisco-blue); font-family:'Share Tech Mono',monospace; }
+  .hidden { display:none !important; }
+  #quote-text { transition:opacity 0.4s; }
+
+  /* ROLLOVER LEGEND in sidebar */
+  .rollover-legend { margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:7px; }
+  .legend-row { display:flex; align-items:center; gap:8px; font-size:0.75rem; color:var(--text3); }
+  .legend-dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+  .ld-rolled { background:rgba(255,140,66,0.5); border:1px solid var(--orange); }
+  .ld-overdue { background:rgba(255,71,87,0.5); border:1px solid var(--red); }
+  .ld-done { background:var(--green); }
+
+  @media(max-width:1100px) {
+    .container { grid-template-columns:1fr; }
+    .side-col { order:-1; display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="cisco-logo">
+    <div class="cisco-bars-row">
+      <div class="cisco-bar" style="width:6px;height:22px"></div>
+      <div class="cisco-bar" style="width:6px;height:32px"></div>
+      <div class="cisco-bar" style="width:6px;height:22px"></div>
+    </div>
+    <div class="cisco-bars-row2" style="margin-top:4px">
+      <div class="cisco-bar" style="width:6px;height:14px"></div>
+      <div class="cisco-bar" style="width:6px;height:22px"></div>
+      <div class="cisco-bar" style="width:6px;height:14px"></div>
+    </div>
+  </div>
+  <div class="header-text">
+    <h1>CISCO 40-DAY CONQUEST</h1>
+    <p>// NETWORK ENGINEER INTERVIEW PREP SYSTEM</p>
+  </div>
+  <div class="header-stats">
+    <div class="hstat">
+      <div class="hstat-num" id="h-completed">0</div>
+      <div class="hstat-label">Days Done</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num" id="h-streak">0</div>
+      <div class="hstat-label">🔥 Streak</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num" id="h-tasks">0%</div>
+      <div class="hstat-label">Tasks Today</div>
+    </div>
+    <div class="hstat">
+      <div class="hstat-num" id="h-rollovers" style="color:var(--orange)">0</div>
+      <div class="hstat-label">↷ Rolled Over</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="main-col">
+    <div class="quote-banner">
+      <div id="quote-text">"The network is the computer. And you are the one who will master it."</div>
+      <div class="quote-author" id="quote-author">— Cisco Philosophy</div>
+    </div>
+
+    <div class="phase-nav" id="phaseNav">
+      <button class="phase-btn active" data-phase="all" onclick="filterPhase('all',this)">ALL DAYS</button>
+      <button class="phase-btn" data-phase="1" onclick="filterPhase('1',this)">⚡ PHASE 1 — Foundation</button>
+      <button class="phase-btn" data-phase="2" onclick="filterPhase('2',this)">🔥 PHASE 2 — Dangerous</button>
+      <button class="phase-btn" data-phase="3" onclick="filterPhase('3',this)">🌐 PHASE 3 — Interview-Level</button>
+      <button class="phase-btn" data-phase="4" onclick="filterPhase('4',this)">🎯 PHASE 4 — Cisco Mode</button>
+    </div>
+
+    <div class="side-card" style="border-radius:10px">
+      <div class="side-card-body" style="padding:14px 18px">
+        <div class="overall-labels">
+          <span>OVERALL PROGRESS</span>
+          <span id="prog-pct">0 / 40 days</span>
+        </div>
+        <div class="overall-bar"><div class="overall-fill" id="prog-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <div id="dayCards"></div>
+  </div>
+
+  <div class="side-col">
+    <div class="side-card">
+      <div class="side-card-header">📅 STREAK CALENDAR</div>
+      <div class="side-card-body">
+        <div class="calendar-month">
+          <button class="cal-nav" onclick="prevMonth()">◀</button>
+          <span id="calTitle">May 2026</span>
+          <button class="cal-nav" onclick="nextMonth()">▶</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="streak-stats">
+          <div class="streak-stat">
+            <div class="streak-stat-num streak-fire" id="cur-streak">0🔥</div>
+            <div class="streak-stat-label">Current Streak</div>
+          </div>
+          <div class="streak-stat">
+            <div class="streak-stat-num streak-best" id="best-streak">0⚡</div>
+            <div class="streak-stat-label">Best Streak</div>
+          </div>
+        </div>
+        <div class="rollover-legend">
+          <div class="legend-row"><div class="legend-dot ld-done"></div>Day completed</div>
+          <div class="legend-row"><div class="legend-dot" style="background:rgba(255,71,87,0.5);border:1px solid var(--red)"></div>Day missed (tasks rolled forward)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROLLOVER STATUS -->
+    <div class="side-card" id="rolloverStatusCard">
+      <div class="side-card-header">↷ TASK ROLLOVER STATUS</div>
+      <div class="side-card-body" id="rolloverStatusBody">
+        <div style="font-size:0.8rem;color:var(--text3);font-family:'Share Tech Mono',monospace;">No rolled-over tasks yet.</div>
+      </div>
+    </div>
+
+    <div class="side-card">
+      <div class="side-card-header">⚡ STAY CONSISTENT — TIPS</div>
+      <div class="side-card-body">
+        <div class="tip-list">
+          <div class="tip-item"><div class="tip-icon">🎯</div><div class="tip-text"><strong>One resource per topic.</strong> Jumping between resources is the #1 killer. Commit to Jeremy's IT Lab for networking. Done.</div></div>
+          <div class="tip-item"><div class="tip-icon">🗣️</div><div class="tip-text"><strong>Speak it out loud daily.</strong> If you can't explain subnetting to a rubber duck, you don't know it. Cisco interviews are verbal.</div></div>
+          <div class="tip-item"><div class="tip-icon">📓</div><div class="tip-text"><strong>Handwrite, don't type notes.</strong> Motor memory + visual recall makes topics stick 3× longer in networking.</div></div>
+          <div class="tip-item"><div class="tip-icon">⏱️</div><div class="tip-text"><strong>Lab time is sacred.</strong> Packet Tracer every single day. Theory without labs = zero muscle memory.</div></div>
+          <div class="tip-item"><div class="tip-icon">🔁</div><div class="tip-text"><strong>Revise before sleep.</strong> Sleep consolidates memory. Review today's notes for 5 mins before bed every night.</div></div>
+          <div class="tip-item"><div class="tip-icon">↷</div><div class="tip-text"><strong>Don't ignore rolled tasks.</strong> Missed tasks appear at the top of the same block in the next day. Finish them first.</div></div>
+          <div class="tip-item"><div class="tip-icon">🚨</div><div class="tip-text"><strong>Overdue after 3 skips.</strong> A task skipped 3 days in a row turns red and stays flagged until you do it.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// QUOTES
+// ============================================================
+const QUOTES = [
+  {text:"The network is the computer. Master the network, master the future.", author:"— Cisco Philosophy"},
+  {text:"You don't have 40 days to get motivated. You have 40 days to get dangerous.", author:"— Your Plan"},
+  {text:"Subnetting is the heartbeat of networking. If you miss it, you miss everything.", author:"— Cisco CCNA Core"},
+  {text:"Labs > Lectures. Always. Every single time.", author:"— Every Network Engineer Ever"},
+  {text:"Consistency is not a sprint strategy. It is the only strategy.", author:"— 40-Day Mindset"},
+  {text:"The engineer who can explain their work clearly is more valuable than one who cannot.", author:"— Cisco Interview Truth"},
+  {text:"BFS, DFS, hashing, arrays. That's the OA. Repeat until automatic.", author:"— Your Roadmap"},
+  {text:"One Packet Tracer lab done badly is worth more than five done on paper.", author:"— Networking Fundamentals"},
+];
+
+// ============================================================
+// DAY DATA (all 40 days)
+// ============================================================
+const DAYS = [
+  {day:1,phase:1,title:"OSI Model + Arrays Intro",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch NetworkChuck OSI Model video (7 layers explained)",url:"https://www.youtube.com/watch?v=vv4y_uOneC0"},
+      {t:"Write handwritten notes: OSI layers + functions of each"},
+      {t:"Packet Tracer lab: connect 2 PCs, ping each other",url:"https://www.netacad.com/courses/packet-tracer"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn array traversal pattern (for loop, index access)",url:"https://neetcode.io/roadmap"},
+      {t:"Solve: Two Sum (LeetCode #1)",url:"https://leetcode.com/problems/two-sum/"},
+      {t:"Solve: Move Zeroes (LeetCode #283)",url:"https://leetcode.com/problems/move-zeroes/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Subnetting practice: Class A, B, C basics",url:"https://subnettingpractice.com/"},
+      {t:"Linux: practice pwd, ls, cd in terminal"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak aloud: 'What are the 7 OSI layers and what does each do?'"},
+      {t:"Record yourself — listen back for clarity"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Solve 2 basic aptitude questions (time & work)",url:"https://www.indiabix.com/aptitude/questions-and-answers/"},
+    ]},
+  ],tip:"Day 1 sets the tone. Do all 5 blocks even if imperfect. Progress > Perfection."},
+
+  {day:2,phase:1,title:"TCP/IP Model + String Patterns",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch Jeremy's IT Lab: TCP/IP model + comparison to OSI",url:"https://www.youtube.com/watch?v=t-ai8JzhHuY"},
+      {t:"Handwrite: TCP/IP 4-layer model, map each to OSI"},
+      {t:"Packet Tracer: add a router, configure basic IP"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn: palindrome check, reverse string pattern"},
+      {t:"Solve: Valid Palindrome (LeetCode #125)",url:"https://leetcode.com/problems/valid-palindrome/"},
+      {t:"Solve: Reverse String (LeetCode #344)",url:"https://leetcode.com/problems/reverse-string/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Subnetting: calculate network address, broadcast",url:"https://subnettingpractice.com/"},
+      {t:"Linux: practice mkdir, touch, rm commands"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak aloud: 'What is the difference between OSI and TCP/IP?'"},
+      {t:"Explain to yourself as if explaining to interviewer"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Solve 2 pseudocode/logic tracing problems",url:"https://www.hackerrank.com/domains/algorithms"},
+    ]},
+  ],tip:"Don't compare TCP/IP vs OSI for 40 minutes. Learn both in 20 min, then LAB."},
+
+  {day:3,phase:1,title:"IP Addressing + Hashing Pattern",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: IP addressing, classes, public vs private",url:"https://www.youtube.com/watch?v=ddM9AcreVqY"},
+      {t:"Handwrite: IP class ranges, private ranges (10.x, 172.x, 192.168.x)"},
+      {t:"Packet Tracer: assign static IPs to 3 PCs on same subnet"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn hashing pattern with Python dict",url:"https://neetcode.io/problems/duplicate-integer"},
+      {t:"Solve: Contains Duplicate (LeetCode #217)",url:"https://leetcode.com/problems/contains-duplicate/"},
+      {t:"Solve: Two Sum using hashmap",url:"https://leetcode.com/problems/two-sum/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Revisit OSI + TCP/IP from notes — close notes and recall"},
+      {t:"Linux: cp, mv, cat practice"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What is a private IP? Why do we use NAT?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 aptitude problems: ratio & proportion",url:"https://www.indiabix.com/aptitude/ratio-and-proportion/"},
+    ]},
+  ],tip:"Hashing is your most important DSA tool for OA. Nail the pattern today."},
+
+  {day:4,phase:1,title:"Subnetting Deep Dive + Two Pointers",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: Subnetting mastery — NetworkChuck subnetting video",url:"https://www.youtube.com/watch?v=BWZ-MkIZhmw"},
+      {t:"Handwrite: CIDR notation, subnet mask table (/8 to /30)"},
+      {t:"Packet Tracer: create 2 subnets, test inter-VLAN connectivity"},
+      {t:"Practice 5 subnetting questions",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn two-pointer pattern",url:"https://neetcode.io/roadmap"},
+      {t:"Solve: 3Sum (LeetCode #15)",url:"https://leetcode.com/problems/3sum/"},
+      {t:"Solve: Container With Most Water (#11)",url:"https://leetcode.com/problems/container-with-most-water/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Subnetting timed drill: 10 questions in 15 mins",url:"https://subnettingpractice.com/"},
+      {t:"Revise: IP classes and ranges from memory"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Walk me through subnetting a /26 network'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: write logic for FizzBuzz by hand"},
+    ]},
+  ],tip:"Subnetting is asked in EVERY Cisco interview. Don't leave today without it."},
+
+  {day:5,phase:1,title:"ARP + ICMP + Rotate Array",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: How ARP works (Address Resolution Protocol)",url:"https://www.youtube.com/watch?v=cn8Zxh9bPio"},
+      {t:"Handwrite: ARP process step-by-step, ICMP basics"},
+      {t:"Packet Tracer: use debug commands to watch ARP requests"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn: frequency count pattern with Counter",url:"https://docs.python.org/3/library/collections.html"},
+      {t:"Solve: Rotate Array (LeetCode #189)",url:"https://leetcode.com/problems/rotate-array/"},
+      {t:"Solve: Top K Frequent Elements (#347)",url:"https://leetcode.com/problems/top-k-frequent-elements/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Revise: OSI → which layer does ARP operate?"},
+      {t:"Process vs thread — 5 bullet point revision"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What happens when PC-A sends a packet to PC-B on same subnet?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Aptitude: 2 number series problems",url:"https://www.indiabix.com/aptitude/number-series/"},
+    ]},
+  ],tip:"When you understand ARP, you understand why networking is magical."},
+
+  {day:6,phase:1,title:"Switching Basics + Python Data Structures",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: Switching, MAC tables, forwarding decisions",url:"https://www.youtube.com/watch?v=wuVG4rXM9H8"},
+      {t:"Handwrite: MAC address table, unicast/broadcast/multicast"},
+      {t:"Packet Tracer: switch config — hostname, passwords, VTY lines"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Review: list, dict, set, deque in Python",url:"https://docs.python.org/3/tutorial/datastructures.html"},
+      {t:"Solve: Valid Anagram (LeetCode #242)",url:"https://leetcode.com/problems/valid-anagram/"},
+      {t:"Solve: Group Anagrams (#49)",url:"https://leetcode.com/problems/group-anagrams/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Subnetting: 5 questions (/27, /28 masks)",url:"https://subnettingpractice.com/"},
+      {t:"Linux: revise all 10 basic commands by writing them"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: '2-min intro about yourself + why networking'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: binary search by hand on paper"},
+    ]},
+  ],tip:"Switching = Layer 2. Routing = Layer 3. Never mix them up in interviews."},
+
+  {day:7,phase:1,title:"Router Config + Binary Search",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: Basic router configuration — interfaces, IP setup",url:"https://www.youtube.com/watch?v=Ys_6HGKUA6w"},
+      {t:"Handwrite: router vs switch differences (5 points each)"},
+      {t:"Packet Tracer: configure router with 2 interfaces, enable ping"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn: binary search pattern",url:"https://neetcode.io/problems/binary-search"},
+      {t:"Solve: Binary Search (LeetCode #704)",url:"https://leetcode.com/problems/binary-search/"},
+      {t:"Solve: Search in Rotated Sorted Array (#33)",url:"https://leetcode.com/problems/search-in-rotated-sorted-array/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"OS: deadlock conditions — necessary 4 conditions"},
+      {t:"Linux: grep command with examples"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Explain what a router does in a network'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 logical reasoning problems",url:"https://www.indiabix.com/logical-reasoning/questions-and-answers/"},
+    ]},
+  ],tip:"Day 7 — you're 17.5% done. Momentum is real. Don't break the chain."},
+
+  {day:8,phase:1,title:"OS Basics + Frequency Maps",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: How ARP + ICMP work together (ping deep dive)",url:"https://www.youtube.com/watch?v=F5GT0yAZuOM"},
+      {t:"Packet Tracer: extended ping, trace route"},
+      {t:"Handwrite: ICMP message types (echo request, echo reply)"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Revise hashing pattern — rewrite from memory"},
+      {t:"Solve: First Unique Character (#387)",url:"https://leetcode.com/problems/first-unique-character-in-a-string/"},
+      {t:"Solve: Intersection of Two Arrays (#349)",url:"https://leetcode.com/problems/intersection-of-two-arrays/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"OS: process scheduling — FCFS, SJF basics"},
+      {t:"Subnetting: 5 questions timed",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What is a deadlock? Give a real-world analogy'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 aptitude: percentage problems",url:"https://www.indiabix.com/aptitude/percentage/"},
+    ]},
+  ],tip:"Frequency maps (dict/Counter) appear in 30% of OA problems. Master it now."},
+
+  {day:9,phase:1,title:"Linux Mastery + Max/Min Arrays",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Revision day — NO new topics. Revise OSI, TCP/IP, subnetting"},
+      {t:"Packet Tracer: rebuild a 3-PC network from scratch (no notes)"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Solve: Maximum Subarray (LeetCode #53)",url:"https://leetcode.com/problems/maximum-subarray/"},
+      {t:"Solve: Best Time to Buy Stock (#121)",url:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/"},
+      {t:"Solve: Product of Array Except Self (#238)",url:"https://leetcode.com/problems/product-of-array-except-self/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Linux: chmod, ps, top commands",url:"https://linuxcommand.org/lc3_learning_the_shell.php"},
+      {t:"SQL: practice SELECT and WHERE statements",url:"https://www.w3schools.com/sql/sql_select.asp"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Walk me through your best project in 2 minutes'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: write merge sort logic by hand"},
+    ]},
+  ],tip:"Linux commands are always asked. Don't memorize flags — understand what they do."},
+
+  {day:10,phase:1,title:"PHASE 1 REVIEW DAY",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"No new lecture. Open Packet Tracer from scratch"},
+      {t:"Build: 3-PC network, 1 switch, 1 router — configure everything"},
+      {t:"Verify: ping all devices, check routing table"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Timed: do 1 medium array question in under 20 mins",url:"https://leetcode.com/problems/subarray-sum-equals-k/"},
+      {t:"Review: write all patterns (hashing, two-pointer, binary search) on paper"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Full revision: OSI, TCP/IP, subnetting, ARP, Linux basics"},
+      {t:"Subnetting blitz: 10 questions without calculator",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Full mock answer: 'Tell me about yourself, your projects, and your strengths'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Mixed aptitude: 5 questions from different topics",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"Day 10. Phase 1 complete. You now have foundations. Phase 2 makes you dangerous. 🔥"},
+
+  {day:11,phase:2,title:"VLANs + Stack Pattern",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: VLANs explained — NetworkChuck VLAN video",url:"https://www.youtube.com/watch?v=MmwF1oHOvmg"},
+      {t:"Handwrite: VLAN concept, benefits, IEEE 802.1Q tagging"},
+      {t:"Packet Tracer: create 2 VLANs, assign ports, verify isolation"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn stack pattern — LIFO, push/pop with list/deque",url:"https://neetcode.io/problems/validate-parentheses"},
+      {t:"Solve: Valid Parentheses (LeetCode #20)",url:"https://leetcode.com/problems/valid-parentheses/"},
+      {t:"Solve: Min Stack (#155)",url:"https://leetcode.com/problems/min-stack/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"SQL: SELECT, WHERE, ORDER BY practice",url:"https://www.w3schools.com/sql/sql_orderby.asp"},
+      {t:"Subnetting: 5 questions",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What is a VLAN and why would you use it?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 problems: arrangement + seating type",url:"https://www.indiabix.com/logical-reasoning/questions-and-answers/"},
+    ]},
+  ],tip:"VLANs are the backbone of enterprise networking. Cisco loves them in interviews."},
+
+  {day:12,phase:2,title:"Trunking + Queue Pattern",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: Trunking, 802.1Q tags, native VLAN",url:"https://www.youtube.com/watch?v=Fmq1A4WKBQY"},
+      {t:"Handwrite: trunk vs access port, DTP modes"},
+      {t:"Packet Tracer: configure trunk between 2 switches"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn queue pattern — BFS uses queue (deque)",url:"https://neetcode.io/roadmap"},
+      {t:"Solve: Implement Queue Using Stacks (#232)",url:"https://leetcode.com/problems/implement-queue-using-stacks/"},
+      {t:"Solve: Number of Recent Calls (#933)",url:"https://leetcode.com/problems/number-of-recent-calls/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Linux: grep, find, pipe operator practice"},
+      {t:"OS: CPU scheduling — Round Robin basics"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Difference between trunk and access port'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: write queue operations by hand"},
+    ]},
+  ],tip:"Stack = LIFO | Queue = FIFO. Simple. Write it 10 times. Now you'll never forget."},
+
+  {day:13,phase:2,title:"STP + Binary Search Advanced",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: Spanning Tree Protocol explained",url:"https://www.youtube.com/watch?v=japdEpMh88Y"},
+      {t:"Handwrite: STP roles — root bridge, designated/non-designated ports"},
+      {t:"Packet Tracer: verify STP with show spanning-tree command"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Solve: Find Minimum in Rotated Array (#153)",url:"https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/"},
+      {t:"Solve: Koko Eating Bananas (#875)",url:"https://leetcode.com/problems/koko-eating-bananas/"},
+      {t:"Solve: Find Peak Element (#162)",url:"https://leetcode.com/problems/find-peak-element/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Revise: VLANs + trunking from notes (no peeking)"},
+      {t:"SQL: GROUP BY and COUNT",url:"https://www.w3schools.com/sql/sql_groupby.asp"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Why does STP exist? What problem does it solve?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 aptitude: clock + calendar type",url:"https://www.indiabix.com/aptitude/clock/"},
+    ]},
+  ],tip:"STP prevents loops. Loops = broadcast storms = entire network down. HUGE topic."},
+
+  {day:14,phase:2,title:"DHCP Deep Dive + HashMap Problems",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: DHCP — DORA process",url:"https://www.youtube.com/watch?v=RUZohsAxPxQ"},
+      {t:"Handwrite: DISCOVER → OFFER → REQUEST → ACK process"},
+      {t:"Packet Tracer: configure DHCP server on router, test auto IP"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Solve: Longest Consecutive Sequence (#128)",url:"https://leetcode.com/problems/longest-consecutive-sequence/"},
+      {t:"Solve: Two Sum II — Sorted Array (#167)",url:"https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/"},
+      {t:"Solve: Subarray Sum Equals K (#560)",url:"https://leetcode.com/problems/subarray-sum-equals-k/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Subnetting: 5 questions (/24, /25, /26, /27, /28)",url:"https://subnettingpractice.com/"},
+      {t:"Linux: chmod permissions (read/write/execute)"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Explain the DORA process in DHCP'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: simulate DHCP DORA with pseudocode steps"},
+    ]},
+  ],tip:"Every device in a network uses DHCP. Knowing DORA shows depth."},
+
+  {day:15,phase:2,title:"DNS + SQL JOINs",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: DNS explained — root servers, recursive lookup",url:"https://www.youtube.com/watch?v=27r4Bzuj5NQ"},
+      {t:"Handwrite: DNS hierarchy, recursive vs iterative queries"},
+      {t:"Packet Tracer: configure DNS server, test domain resolution"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"SQL: INNER JOIN, LEFT JOIN, RIGHT JOIN",url:"https://www.w3schools.com/sql/sql_join.asp"},
+      {t:"Practice: Employee + Department join query"},
+      {t:"LeetCode SQL: Combine Two Tables (#175)",url:"https://leetcode.com/problems/combine-two-tables/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Revise: DHCP + DNS notes — draw both flows"},
+      {t:"Protocol revision: TCP vs UDP comparison"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What happens when you type google.com? (DNS part only)'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 aptitude: profit and loss",url:"https://www.indiabix.com/aptitude/profit-and-loss/"},
+    ]},
+  ],tip:"DNS is the phone book of the internet. Know it deeply — it's always asked."},
+
+  {day:16,phase:2,title:"NAT + Stack Advanced",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: NAT — Static, Dynamic, PAT explained",url:"https://www.youtube.com/watch?v=wg8Hosr20yw"},
+      {t:"Handwrite: NAT table, overload (PAT), private to public"},
+      {t:"Packet Tracer: configure NAT overload on router"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Solve: Daily Temperatures (#739)",url:"https://leetcode.com/problems/daily-temperatures/"},
+      {t:"Solve: Largest Rectangle in Histogram (#84)",url:"https://leetcode.com/problems/largest-rectangle-in-histogram/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"SQL: HAVING clause, aggregate functions",url:"https://www.w3schools.com/sql/sql_having.asp"},
+      {t:"Linux: ps, top, kill process commands"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Why does NAT exist? What problem does it solve?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Mixed: 5 questions from your weak area"},
+    ]},
+  ],tip:"NAT is why 8 billion people can share 4 billion IPv4 addresses. Know it cold."},
+
+  {day:17,phase:2,title:"VLAN Debugging + BFS Intro",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"No new lecture — debugging day"},
+      {t:"Packet Tracer: intentionally misconfigure VLANs, then debug"},
+      {t:"Practice: show vlan brief, show interfaces trunk, show mac"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn: BFS with queue on graph",url:"https://neetcode.io/problems/breadth-first-search"},
+      {t:"Solve: Number of Islands (#200) — attempt with BFS",url:"https://leetcode.com/problems/number-of-islands/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Full protocol blast: ARP, DHCP, DNS, NAT in one review session"},
+      {t:"Subnetting: 10 timed questions",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What steps would you take to debug a VLAN issue?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: BFS traversal logic by hand"},
+    ]},
+  ],tip:"Debugging skills are 10× more valuable than theory. Cisco interviewers love this."},
+
+  {day:18,phase:2,title:"SQL Advanced + Queue/BFS Problems",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: OSPF basics + concept overview",url:"https://www.youtube.com/watch?v=kfvJ8QVJscc"},
+      {t:"Handwrite: dynamic routing vs static routing, distance vector vs link state"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"SQL: complex queries with JOINs + GROUP BY combined",url:"https://leetcode.com/problems/department-top-three-salaries/"},
+      {t:"Solve: BFS on graph — Clone Graph (#133)",url:"https://leetcode.com/problems/clone-graph/"},
+      {t:"Solve: Rotting Oranges (#994) — BFS grid",url:"https://leetcode.com/problems/rotting-oranges/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Revise all DSA patterns on paper — hash, stack, queue, binary search, two-pointer"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What is the difference between distance vector and link-state routing?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 aptitude: permutation and combination",url:"https://www.indiabix.com/aptitude/permutation-and-combination/"},
+    ]},
+  ],tip:"BFS = queue. DFS = stack (or recursion). This is CRITICAL for graphs."},
+
+  {day:19,phase:2,title:"DHCP Lab + DFS Intro",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Packet Tracer: full DHCP + DNS + NAT lab combined"},
+      {t:"Verify: device gets auto IP, resolves DNS, accesses internet"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn DFS pattern — recursion + visited set",url:"https://neetcode.io/problems/depth-first-search"},
+      {t:"Solve: Max Area of Island (#695)",url:"https://leetcode.com/problems/max-area-of-island/"},
+      {t:"Solve: Flood Fill (#733)",url:"https://leetcode.com/problems/flood-fill/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"SQL: write 3 queries from memory (SELECT, JOIN, GROUP BY)"},
+      {t:"Linux: all 14 commands in one terminal session"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What is DFS? Walk me through it on a sample graph'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Timed: 5 mixed aptitude in 15 minutes",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"DFS finds connected components. BFS finds shortest paths. Know both — OA needs both."},
+
+  {day:20,phase:2,title:"PHASE 2 REVIEW DAY",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Build from scratch: VLANs + trunk + DHCP + DNS lab in Packet Tracer"},
+      {t:"Use zero notes — if you get stuck, note what you forgot"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Timed: 1 medium graph problem in 25 mins",url:"https://leetcode.com/problems/number-of-islands/"},
+      {t:"Timed: 1 medium hashmap in 15 mins",url:"https://leetcode.com/problems/top-k-frequent-elements/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"All Phase 2 topics: VLANs, STP, DHCP, DNS, NAT from notes"},
+      {t:"SQL: review all query types"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Full mock: 5-minute technical deep dive — pick any Phase 2 topic"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"10 mixed aptitude + 1 pseudocode problem",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"Day 20. Halfway. You are technically dangerous now. Phase 3 is interview-level. 🌐"},
+
+  {day:21,phase:3,title:"Static Routing + Trees Basics",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: Static routing configuration",url:"https://www.youtube.com/watch?v=sc76VHTqMj8"},
+      {t:"Handwrite: ip route command syntax, next-hop vs exit interface"},
+      {t:"Packet Tracer: 3-router topology with static routes"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn: binary tree traversal — inorder, preorder, postorder",url:"https://neetcode.io/problems/invert-a-binary-tree"},
+      {t:"Solve: Invert Binary Tree (#226)",url:"https://leetcode.com/problems/invert-binary-tree/"},
+      {t:"Solve: Maximum Depth of Binary Tree (#104)",url:"https://leetcode.com/problems/maximum-depth-of-binary-tree/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Protocol revision: TCP flags (SYN, ACK, FIN, RST)"},
+      {t:"Subnetting: 5 questions",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'When would you use static routing vs dynamic routing?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: tree traversal (inorder) by hand"},
+    ]},
+  ],tip:"Phase 3 is where you become interview-ready. Treat every lab as an interview scenario."},
+
+  {day:22,phase:3,title:"OSPF Concepts + Graph Adjacency List",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: OSPF explained — areas, LSAs, convergence",url:"https://www.youtube.com/watch?v=kfvJ8QVJscc"},
+      {t:"Handwrite: OSPF states (Down → Init → 2-Way → Full)"},
+      {t:"Packet Tracer: enable OSPF, verify neighbor adjacency"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn: adjacency list representation of graphs"},
+      {t:"Solve: Number of Connected Components (#323)",url:"https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/"},
+      {t:"Solve: Course Schedule (#207) — cycle detection",url:"https://leetcode.com/problems/course-schedule/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Linux: add grep, chmod, ps, top to revision list"},
+      {t:"SQL: complex JOIN query practice"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Explain OSPF in 2 minutes as if I'm a junior engineer'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 aptitude: speed and distance",url:"https://www.indiabix.com/aptitude/time-and-distance/"},
+    ]},
+  ],tip:"OSPF is the most common routing protocol in enterprise networks. Non-negotiable."},
+
+  {day:23,phase:3,title:"ACLs + BFS/DFS Mixed Problems",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: ACLs — standard vs extended, permit/deny logic",url:"https://www.youtube.com/watch?v=dmd6jQrWrAo"},
+      {t:"Handwrite: ACL processing order, wildcard masks"},
+      {t:"Packet Tracer: configure standard ACL to block a subnet"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Solve: Number of Islands (#200) — both BFS and DFS solutions",url:"https://leetcode.com/problems/number-of-islands/"},
+      {t:"Solve: Pacific Atlantic Water Flow (#417)",url:"https://leetcode.com/problems/pacific-atlantic-water-flow/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Revise: OSPF + static routing differences"},
+      {t:"Subnetting wildcard masks practice"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'How do ACLs work? Standard vs extended?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: ACL matching logic (if-else chain)"},
+    ]},
+  ],tip:"ACLs are basically if-else statements for network traffic. Think like a programmer."},
+
+  {day:24,phase:3,title:"SSH + Tree Level-Order BFS",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Watch: SSH configuration on Cisco routers",url:"https://www.youtube.com/watch?v=aE0_4QTpPoI"},
+      {t:"Handwrite: SSH vs Telnet, crypto key generate, ip domain-name"},
+      {t:"Packet Tracer: configure SSH on router, test with PC terminal"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn: level-order BFS traversal on tree",url:"https://neetcode.io/problems/level-order-traversal-of-binary-tree"},
+      {t:"Solve: Binary Tree Level Order Traversal (#102)",url:"https://leetcode.com/problems/binary-tree-level-order-traversal/"},
+      {t:"Solve: Right Side View (#199)",url:"https://leetcode.com/problems/binary-tree-right-side-view/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"OS: review scheduling + deadlock + process vs thread"},
+      {t:"SQL: GROUP BY + HAVING query writing"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Why SSH instead of Telnet? What makes it secure?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 aptitude: probability basics",url:"https://www.indiabix.com/aptitude/probability/"},
+    ]},
+  ],tip:"SSH = Telnet + encryption. This distinction alone can impress interviewers."},
+
+  {day:25,phase:3,title:"Multi-Router Lab + Graph DFS Problems",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Packet Tracer: 4-router topology with OSPF"},
+      {t:"Add: ACLs to filter specific traffic"},
+      {t:"Verify: all routes in routing table, full connectivity"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Solve: Word Search (#79) — DFS",url:"https://leetcode.com/problems/word-search/"},
+      {t:"Solve: Surrounded Regions (#130)",url:"https://leetcode.com/problems/surrounded-regions/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Full protocol revision: OSI → TCP/IP → ARP → DHCP → DNS → OSPF"},
+      {t:"Subnetting: 10 questions",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: Full OSPF explanation — process, hello packets, DR/BDR"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Timed: 5 mixed aptitude + 1 pseudocode",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"Day 25 — 62.5% done. The compound effect of daily practice is now showing."},
+
+  {day:26,phase:3,title:"ACL Filtering Lab + Topological Sort",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Packet Tracer: implement extended ACLs on multi-router network"},
+      {t:"Verify: specific subnets blocked, others allowed"},
+      {t:"Debug: use show access-lists, show ip interface"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Learn: topological sort with BFS (Kahn's algorithm)"},
+      {t:"Solve: Course Schedule II (#210)",url:"https://leetcode.com/problems/course-schedule-ii/"},
+      {t:"Solve: Find All Possible Recipes (#2115)",url:"https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Linux: all commands — write them from memory then verify"},
+      {t:"SQL: 3 join queries from scratch"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'How would you secure a network? Mention ACLs, SSH, VLANs'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"2 aptitude: data interpretation (table reading)",url:"https://www.indiabix.com/data-interpretation/questions-and-answers/"},
+    ]},
+  ],tip:"Being able to debug a broken network is more valuable than configuring a perfect one."},
+
+  {day:27,phase:3,title:"Routing Revision + Tree DFS",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Revision: static routing + OSPF — compare side by side"},
+      {t:"Packet Tracer: convert static-routed network to OSPF"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Solve: Validate Binary Search Tree (#98)",url:"https://leetcode.com/problems/validate-binary-search-tree/"},
+      {t:"Solve: Lowest Common Ancestor (#236)",url:"https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"OS: full revision — process, thread, deadlock, scheduling"},
+      {t:"Protocol revision: HTTP vs HTTPS, TCP vs UDP"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What happens when you open google.com — full detailed answer'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Pseudocode: write DFS with visited set by hand"},
+    ]},
+  ],tip:"The 'what happens when you visit google.com' question is THE most common Cisco question."},
+
+  {day:28,phase:3,title:"OSPF Neighbors Lab + Graphs Revision",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Packet Tracer: troubleshoot OSPF neighbors not forming"},
+      {t:"Check: area mismatch, hello/dead timers, network type"},
+      {t:"Use: debug ip ospf events, show ip ospf neighbor"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Revision: rewrite BFS + DFS templates from memory"},
+      {t:"Solve: 1 new medium graph problem timed (20 min)",url:"https://leetcode.com/problems/keys-and-rooms/"},
+      {t:"Solve: Walls and Gates (#286)",url:"https://leetcode.com/problems/walls-and-gates/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"SQL: complete revision — all query types in one session"},
+      {t:"Subnetting: 10 final drills",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Tell me about a challenge you faced and how you solved it'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Timed: 5 aptitude + 1 graph pseudocode",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"Troubleshooting OSPF neighbors will make you look 2 levels above your experience."},
+
+  {day:29,phase:3,title:"Full Networking Lab + Mixed DSA",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Packet Tracer: build full enterprise network from scratch"},
+      {t:"Include: VLANs, trunk, OSPF, DHCP, DNS, NAT, ACLs, SSH"},
+      {t:"Verify: all protocols working, end-to-end connectivity"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Mixed: 1 graph + 1 tree + 1 hashmap problem (timed)",url:"https://leetcode.com/"},
+      {t:"Solve: Shortest Path in Binary Matrix (#1091)",url:"https://leetcode.com/problems/shortest-path-in-binary-matrix/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"All Linux commands timed recall"},
+      {t:"OS: final revision from memory"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: Full 10-min mock interview — intro + 3 technical + challenge"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"10 mixed aptitude + 2 pseudocode (timed 30 min)",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"Day 29 — tomorrow ends Phase 3. One more push. You've built something real."},
+
+  {day:30,phase:3,title:"PHASE 3 REVIEW + Mock Interview",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Full revision: all networking topics on a single sheet (mind map)"},
+      {t:"No Packet Tracer today — verbal only"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Write all patterns from memory: hash, stack, queue, BFS, DFS, binary search"},
+      {t:"Timed: 2 problems back to back (30 min total)",url:"https://leetcode.com/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Verbal drill: 60-second explanations of every major topic"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Full 15-minute mock interview with yourself (record + review)"},
+      {t:"Cover: intro, OSPF, DHCP, google.com question, DSA pattern"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Full OA simulation: 10 aptitude + 2 DSA in 45 min",url:"https://leetcode.com/"},
+    ]},
+  ],tip:"Day 30. Phase 3 done. You are now interview-level. Phase 4 = Cisco Mode. 🎯"},
+
+  {day:31,phase:4,title:"Troubleshooting Mindset + Graphs Timed",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Packet Tracer: purposely break a network, document steps to fix"},
+      {t:"Practice: methodical approach — physical → datalink → network → transport"},
+      {t:"Speak: your troubleshooting methodology out loud"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Timed: 1 graph problem in 20 minutes",url:"https://leetcode.com/problems/number-of-islands/"},
+      {t:"Timed: 1 array/hashmap in 15 minutes",url:"https://leetcode.com/problems/subarray-sum-equals-k/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Subnetting blitz: 10 questions in 12 minutes",url:"https://subnettingpractice.com/"},
+      {t:"Protocol verbal recall: 30 sec each — DNS, DHCP, ARP, OSPF, NAT"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'A user can't access the internet. Walk me through your troubleshooting'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Timed OA: 5 aptitude + 1 pseudocode in 20 min"},
+    ]},
+  ],tip:"Troubleshooting = OSI from bottom up. Cisco interviewers test this constantly."},
+
+  {day:32,phase:4,title:"Packet Flow Mastery + Binary Search Timed",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Deep dive: packet flow through a routed network (draw on paper)"},
+      {t:"Trace: PC1 → Router1 → Router2 → PC2 step by step"},
+      {t:"Include: ARP, routing table lookup, TTL decrement at each hop"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Timed: 1 binary search problem (15 min)",url:"https://leetcode.com/problems/search-in-rotated-sorted-array/"},
+      {t:"Timed: 1 tree problem (20 min)",url:"https://leetcode.com/problems/validate-binary-search-tree/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Linux commands + chmod: timed recall (write 14 commands from memory)"},
+      {t:"SQL: 3 queries from scratch without reference"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: Full packet flow explanation — PC to server across 2 routers"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"10 aptitude mixed — timed 20 minutes",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"If you can trace a packet from source to destination verbally, you pass the Cisco interview."},
+
+  {day:33,phase:4,title:"Google.com Mastery + Mock OA",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Perfect answer: 'What happens when you type google.com and press Enter?'"},
+      {t:"Cover: DNS → ARP → TCP 3-way handshake → routing → HTTP/HTTPS → response"},
+      {t:"Write it out, then speak it — must be under 3 minutes and complete"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Full OA simulation: 2 problems, 45 minutes total",url:"https://leetcode.com/"},
+      {t:"Target: 1 medium graph + 1 medium array"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"All protocols — one bullet each — from memory"},
+      {t:"Subnetting: 10 questions",url:"https://subnettingpractice.com/"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'What are your strengths? What is your biggest weakness?'"},
+      {t:"Speak: 'Where do you see yourself in 5 years?'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"10 aptitude + 2 pseudocode timed",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"The google.com question is your final exam. Nail it and you stand out immediately."},
+
+  {day:34,phase:4,title:"Interview Explanations + Revision",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Scenario: 'Two PCs on different VLANs can't communicate — debug it'"},
+      {t:"Speak through your diagnostic process out loud"},
+      {t:"Packet Tracer: implement the fix you described"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Timed: 1 graph (20 min) + 1 hashmap (15 min) back to back",url:"https://leetcode.com/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"OS full revision: speak process, thread, deadlock, scheduling in sequence"},
+      {t:"Protocol revision: TCP vs UDP decision criteria"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: 'Tell me about a time you worked in a team and there was conflict'"},
+      {t:"Speak: 'Describe a project you're proud of — technical depth'"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Timed OA drill: full simulation 30 min",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"Scenario-based questions are Cisco's specialty. They want to see your thinking, not just facts."},
+
+  {day:35,phase:4,title:"Ideathon PPT Framework + Full Mock",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"No new content. Verbal only — cycle through all topics"},
+      {t:"Speak each topic for 30 seconds: OSI, subnetting, VLAN, OSPF, DHCP, DNS, NAT, ACL, SSH"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Ideathon: Build one reusable PPT framework — problem → solution → impact → architecture"},
+      {t:"Prepare: 1 technology-based idea with network/AI component"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Mixed revision: randomly pick 5 topics and explain each in 60 seconds"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Full 20-minute mock interview (record it)"},
+      {t:"Cover: intro, 3 technical, 2 behavioral, 1 scenario question"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Final OA simulation: 10 aptitude + 2 graph DSA timed",url:"https://leetcode.com/"},
+    ]},
+  ],tip:"Day 35. 87.5% there. The only thing between you and Cisco is 5 more days of this."},
+
+  {day:36,phase:4,title:"Weak Areas + Graphs Final",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Identify your 2 weakest networking topics from notes"},
+      {t:"Spend 1 hour drilling those 2 topics only"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Solve: 2 hardest graph problems you've attempted",url:"https://leetcode.com/"},
+      {t:"Review: write all graph patterns (BFS, DFS, topo sort) from memory"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Subnetting final: 15 questions, aim for 100%",url:"https://subnettingpractice.com/"},
+      {t:"Linux + SQL combined revision sprint"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: your 2 weakest technical areas — practice explaining them clearly"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Timed: 10 aptitude from your weakest category",url:"https://www.indiabix.com/"},
+    ]},
+  ],tip:"Your weakest area is your exam's biggest risk. Attack it head-on today."},
+
+  {day:37,phase:4,title:"Full Network + Algorithm Sprint",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Packet Tracer: build the most complex network you can in 60 minutes"},
+      {t:"Include every protocol you know — this is your showcase"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Sprint: 3 timed problems — 1 graph + 1 array + 1 tree (60 min total)",url:"https://leetcode.com/"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Complete revision: every protocol, every command, every pattern — 60-min sweep"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Mock: full 25-minute interview — aggressive pace, no pausing"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Full timed OA: 12 aptitude + 2 DSA in 45 min",url:"https://leetcode.com/"},
+    ]},
+  ],tip:"Day 37 sprint — this is what separates candidates. You've been building to this."},
+
+  {day:38,phase:4,title:"Calm Review Day",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"No new topics. Light verbal review of all protocols"},
+      {t:"Speak: 3 scenario questions aloud calmly"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"2 easy/medium problems to stay warm, not to struggle",url:"https://leetcode.com/"},
+      {t:"Review: all pattern templates on paper one more time"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"All Linux commands — write from memory"},
+      {t:"SQL: 2 queries from memory"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: gentle, calm 10-minute mock — focus on tone and pace"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"Light: 5 aptitude questions — just staying sharp"},
+    ]},
+  ],tip:"Day 38 is about calmness, not intensity. Overwork the day before an interview backfires."},
+
+  {day:39,phase:4,title:"Final Preparation Day",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Read through your all handwritten notes — cover to cover"},
+      {t:"Speak: google.com answer one final time — perfect it"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"1 problem only — medium level — warm up, not pressure",url:"https://leetcode.com/"},
+      {t:"Review: your pattern sheet one final time"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Final subnetting: 5 questions — confidence builder",url:"https://subnettingpractice.com/"},
+      {t:"Read your weak area notes one more time"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Speak: intro + 3 technical + 2 behavioral — smooth and confident"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"5 aptitude — easy level — mental warmup only"},
+    ]},
+  ],tip:"Sleep 8 hours tonight. Your brain consolidates memory during sleep. This is part of the prep."},
+
+  {day:40,phase:4,title:"🏆 DAY 40 — CISCO READY",blocks:[
+    {label:"BLOCK 1 — NETWORKING",dot:"dot-net",tasks:[
+      {t:"Morning: speak google.com answer out loud — slow and clear"},
+      {t:"Speak: your top 5 networking topics with confidence"},
+    ]},
+    {label:"BLOCK 2 — PYTHON DSA",dot:"dot-dsa",tasks:[
+      {t:"Light: 1 easy warm-up problem only",url:"https://leetcode.com/"},
+      {t:"Mental: review BFS + DFS templates in your head"},
+    ]},
+    {label:"BLOCK 3 — REVISION",dot:"dot-rev",tasks:[
+      {t:"Read 10 key bullets only — no heavy review"},
+    ]},
+    {label:"BLOCK 4 — COMMUNICATION",dot:"dot-comm",tasks:[
+      {t:"Final mock: 10 minutes — calm, confident, clear"},
+      {t:"Remember: the interviewer wants you to succeed"},
+    ]},
+    {label:"BLOCK 5 — APTITUDE",dot:"dot-apt",tasks:[
+      {t:"3 easy aptitude questions — confidence only"},
+    ]},
+  ],tip:"40 days. You showed up every day. Cisco doesn't just want knowledge — they want engineers who never quit. Go show them that. 🚀"},
+];
+
+// ============================================================
+// STATE
+// ============================================================
+const STATE_KEY = 'cisco40_state_v3';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(STATE_KEY) || '{}'); } catch(e) { state = {}; }
+
+// Migrate old state if needed
+const OLD_KEY = 'cisco40_state_v2';
+try {
+  const old = JSON.parse(localStorage.getItem(OLD_KEY) || 'null');
+  if (old && !state._migrated) {
+    Object.keys(old).forEach(k => { if (!state[k]) state[k] = old[k]; });
+    state._migrated = true;
+  }
+} catch(e) {}
+
+let calViewYear = 2026, calViewMonth = 4;
+let currentPhase = 'all';
+let quoteIdx = 0;
+
+const PLAN_START = new Date('2026-05-15');
+
+function saveState() {
+  localStorage.setItem(STATE_KEY, JSON.stringify(state));
+}
+
+// ============================================================
+// ROLLOVER ENGINE
+// ============================================================
+// state.rollovers = {
+//   "day_5": [
+//     { id, fromDay, blockIdx, blockDot, blockLabel, taskIdx, rollCount, text, url }
+//   ]
+// }
+// state.lastRolloverCheck = "YYYY-MM-DD"
+
+function todayStr() {
+  const t = new Date();
+  return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+}
+
+function currentPlanDay() {
+  const today = new Date();
+  today.setHours(0,0,0,0);
+  const start = new Date(PLAN_START);
+  start.setHours(0,0,0,0);
+  return Math.round((today - start) / 86400000) + 1;
+}
+
+function runRolloverCheck() {
+  const today = todayStr();
+  if (state.lastRolloverCheck === today) return; // already ran today
+
+  const planDay = currentPlanDay();
+  if (planDay < 2) { state.lastRolloverCheck = today; saveState(); return; }
+
+  if (!state.rollovers) state.rollovers = {};
+
+  // Check all past days (up to yesterday)
+  const yesterday = planDay - 1;
+  for (let d = 1; d <= Math.min(yesterday, 40); d++) {
+    const dayKey = `day_${d}`;
+    const dayData = DAYS.find(x => x.day === d);
+    if (!dayData) continue;
+
+    dayData.blocks.forEach((block, blockIdx) => {
+      block.tasks.forEach((task, taskIdx) => {
+        const tKey = `${blockIdx}_${taskIdx}`;
+        const isDone = state[dayKey] && state[dayKey].tasks && state[dayKey].tasks[tKey];
+        if (isDone) return; // already done, skip
+
+        // Check if this task already has a rollover entry anywhere
+        const rollId = `d${d}_b${blockIdx}_t${taskIdx}`;
+        let existingRollDay = null;
+        let existingRollCount = 0;
+
+        // Find existing rollover for this task
+        Object.keys(state.rollovers).forEach(rDayKey => {
+          const entries = state.rollovers[rDayKey] || [];
+          entries.forEach(entry => {
+            if (entry.id === rollId) {
+              existingRollDay = rDayKey;
+              existingRollCount = entry.rollCount;
+            }
+          });
+        });
+
+        if (existingRollDay) {
+          // Already rolled — check if it's now past due (the target day has also passed)
+          const targetDayNum = parseInt(existingRollDay.replace('day_', ''));
+          if (targetDayNum < planDay) {
+            // The rollover target day has passed too — need to roll again or flag overdue
+            const entries = state.rollovers[existingRollDay] || [];
+            const entryIdx = entries.findIndex(e => e.id === rollId);
+            if (entryIdx === -1) return;
+            const entry = entries[entryIdx];
+
+            if (entry.rollCount >= 3) {
+              // Mark overdue, keep in place (don't move further)
+              entry.overdue = true;
+              // Also ensure it stays visible on current day
+              const curDayKey = `day_${Math.min(planDay, 40)}`;
+              if (existingRollDay !== curDayKey) {
+                // Move to current day
+                entries.splice(entryIdx, 1);
+                if (entries.length === 0) delete state.rollovers[existingRollDay];
+                else state.rollovers[existingRollDay] = entries;
+                if (!state.rollovers[curDayKey]) state.rollovers[curDayKey] = [];
+                entry.overdue = true;
+                state.rollovers[curDayKey].push(entry);
+              }
+            } else {
+              // Roll forward one more day
+              entries.splice(entryIdx, 1);
+              if (entries.length === 0) delete state.rollovers[existingRollDay];
+              else state.rollovers[existingRollDay] = entries;
+
+              const nextDay = Math.min(targetDayNum + 1, 40);
+              const nextDayKey = `day_${nextDay}`;
+              if (!state.rollovers[nextDayKey]) state.rollovers[nextDayKey] = [];
+              // Don't double-add
+              if (!state.rollovers[nextDayKey].find(e => e.id === rollId)) {
+                state.rollovers[nextDayKey].push({
+                  ...entry,
+                  rollCount: entry.rollCount + 1,
+                  overdue: false
+                });
+              }
+            }
+          }
+          return;
+        }
+
+        // No existing rollover — create one for tomorrow (next plan day)
+        const targetDay = Math.min(d + 1, 40);
+        // Don't rollover if target is past too (will be caught next iteration)
+        const targetDayKey = `day_${targetDay}`;
+        if (!state.rollovers[targetDayKey]) state.rollovers[targetDayKey] = [];
+        // Avoid duplicate
+        if (!state.rollovers[targetDayKey].find(e => e.id === rollId)) {
+          state.rollovers[targetDayKey].push({
+            id: rollId,
+            fromDay: d,
+            blockIdx,
+            blockLabel: block.label,
+            blockDot: block.dot,
+            taskIdx,
+            rollCount: 1,
+            text: task.t,
+            url: task.url || null,
+            overdue: false
+          });
+        }
+      });
+    });
+  }
+
+  state.lastRolloverCheck = today;
+  saveState();
+}
+
+// Mark a rolled-over task as done
+function markRolloverDone(dayKey, rollId) {
+  if (!state.rollovers || !state.rollovers[dayKey]) return;
+  const idx = state.rollovers[dayKey].findIndex(e => e.id === rollId);
+  if (idx !== -1) {
+    state.rollovers[dayKey].splice(idx, 1);
+    if (state.rollovers[dayKey].length === 0) delete state.rollovers[dayKey];
+  }
+  saveState();
+  updateStats();
+  renderDays();
+}
+
+// ============================================================
+// RESOURCE LABEL
+// ============================================================
+function getResourceLabel(url) {
+  if (!url) return '';
+  if (url.includes('leetcode.com/problems/')) {
+    const slug = url.split('/problems/')[1].replace(/\/$/, '').split('/')[0];
+    const name = slug.split('-').map(w => w[0].toUpperCase()+w.slice(1)).join(' ');
+    return 'LeetCode — ' + name;
+  }
+  if (url.includes('leetcode.com')) return 'LeetCode';
+  if (url.includes('neetcode.io')) return 'NeetCode';
+  if (url.includes('youtube.com') || url.includes('youtu.be')) return 'YouTube Video';
+  if (url.includes('subnettingpractice.com')) return 'Subnetting Practice';
+  if (url.includes('netacad.com')) return 'Cisco NetAcad';
+  if (url.includes('w3schools.com/sql')) return 'W3Schools SQL';
+  if (url.includes('linuxcommand.org')) return 'Linux Command Line';
+  if (url.includes('indiabix.com')) return 'IndiaBix';
+  if (url.includes('hackerrank.com')) return 'HackerRank';
+  if (url.includes('docs.python.org')) return 'Python Docs';
+  try { return new URL(url).hostname.replace('www.',''); } catch { return 'Resource'; }
+}
+
+// ============================================================
+// RENDER DAYS
+// ============================================================
+function renderDays() {
+  const container = document.getElementById('dayCards');
+  container.innerHTML = '';
+  const rollovers = state.rollovers || {};
+
+  DAYS.forEach(d => {
+    if (currentPhase !== 'all' && String(d.phase) !== currentPhase) return;
+
+    const dayKey = `day_${d.day}`;
+    if (!state[dayKey]) state[dayKey] = {tasks:{}, open:false};
+
+    const dayRollovers = rollovers[dayKey] || [];
+    const totalTasks = d.blocks.reduce((s,b) => s+b.tasks.length, 0) + dayRollovers.length;
+    const doneTasks = Object.values(state[dayKey].tasks||{}).filter(Boolean).length;
+    // Rolled-over tasks count as undone unless dismissed
+    const pct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
+    const isComplete = doneTasks >= d.blocks.reduce((s,b)=>s+b.tasks.length,0) && dayRollovers.length === 0;
+    const isOpen = state[dayKey].open;
+    const phaseLabels = {1:'PHASE 1',2:'PHASE 2',3:'PHASE 3',4:'PHASE 4'};
+
+    const r = 16, circ = 2*Math.PI*r;
+    const offset = circ - (pct/100)*circ;
+
+    const card = document.createElement('div');
+    card.className = `day-card${isComplete?' completed':''}${isOpen?' open':''}${dayRollovers.length>0?' has-rollovers':''}`;
+    card.id = `daycard-${d.day}`;
+
+    // Build blocks HTML, injecting rollovers at top of matching block
+    let bodyHTML = '<div class="day-body">';
+    if (dayRollovers.length > 0) {
+      const overdueCount = dayRollovers.filter(r=>r.overdue).length;
+      const rolledCount = dayRollovers.filter(r=>!r.overdue).length;
+      let summaryParts = [];
+      if (rolledCount > 0) summaryParts.push(`↷ ${rolledCount} task${rolledCount>1?'s':''} rolled from previous day${rolledCount>1?'s':''}`);
+      if (overdueCount > 0) summaryParts.push(`🚨 ${overdueCount} OVERDUE (3+ days missed)`);
+      bodyHTML += `<div class="rollover-summary">⚠ ${summaryParts.join('  •  ')} <span>— complete these first</span></div>`;
+    }
+
+    bodyHTML += '<div class="blocks-grid">';
+    d.blocks.forEach((block, bi) => {
+      // Get rollovers for this block type
+      const blockRollovers = dayRollovers.filter(r => r.blockIdx === bi);
+
+      bodyHTML += `<div class="block-section">
+        <div class="block-label"><div class="block-dot ${block.dot}"></div>${block.label}</div>`;
+
+      // Inject rollover tasks first
+      blockRollovers.forEach(rv => {
+        const cls = rv.overdue ? 'task-item overdue-task' : 'task-item rolled-over';
+        const tag = rv.overdue
+          ? `<span class="overdue-tag">🚨 OVERDUE — Day ${rv.fromDay}</span>`
+          : `<span class="rollover-tag">↷ FROM DAY ${rv.fromDay}${rv.rollCount>1?' • roll '+rv.rollCount:''}</span>`;
+        const resLabel = rv.url ? getResourceLabel(rv.url) : '';
+        const resLink = rv.url ? `<a class="task-resource" href="${rv.url}" target="_blank">${resLabel}</a>` : '';
+        bodyHTML += `<div class="${cls}" id="rv_${dayKey}_${rv.id}">
+          <input type="checkbox" class="task-check rollover-check" 
+            data-daykey="${dayKey}" data-rollid="${rv.id}">
+          <div class="task-content">
+            ${tag}
+            <span class="task-text">${rv.text}</span>
+            ${resLink}
+          </div>
+        </div>`;
+      });
+
+      // Regular tasks
+      block.tasks.forEach((task, ti) => {
+        const tKey = `${bi}_${ti}`;
+        const checked = state[dayKey].tasks && state[dayKey].tasks[tKey];
+        const resLabel = task.url ? getResourceLabel(task.url) : '';
+        const resLink = task.url ? `<a class="task-resource" href="${task.url}" target="_blank">${resLabel}</a>` : '';
+        bodyHTML += `<div class="task-item">
+          <input type="checkbox" class="task-check" data-day="${d.day}" data-key="${tKey}" ${checked?'checked':''}>
+          <div class="task-content">
+            <span class="task-text">${task.t}</span>
+            ${resLink}
+          </div>
+        </div>`;
+      });
+
+      bodyHTML += `</div>`;
+    });
+
+    // Rollovers that don't match any block (block index out of range for this day) — put in last block
+    const unmatchedRollovers = dayRollovers.filter(rv => rv.blockIdx >= d.blocks.length);
+    if (unmatchedRollovers.length > 0) {
+      bodyHTML += `<div class="block-section"><div class="block-label"><div class="block-dot dot-rev"></div>↷ CARRIED TASKS</div>`;
+      unmatchedRollovers.forEach(rv => {
+        const cls = rv.overdue ? 'task-item overdue-task' : 'task-item rolled-over';
+        const tag = rv.overdue
+          ? `<span class="overdue-tag">🚨 OVERDUE — Day ${rv.fromDay} / ${rv.blockLabel}</span>`
+          : `<span class="rollover-tag">↷ FROM DAY ${rv.fromDay} — ${rv.blockLabel}</span>`;
+        const resLabel = rv.url ? getResourceLabel(rv.url) : '';
+        const resLink = rv.url ? `<a class="task-resource" href="${rv.url}" target="_blank">${resLabel}</a>` : '';
+        bodyHTML += `<div class="${cls}">
+          <input type="checkbox" class="task-check rollover-check" 
+            data-daykey="${dayKey}" data-rollid="${rv.id}">
+          <div class="task-content">
+            ${tag}
+            <span class="task-text">${rv.text}</span>
+            ${resLink}
+          </div>
+        </div>`;
+      });
+      bodyHTML += `</div>`;
+    }
+
+    bodyHTML += '</div>';
+    if (d.tip) bodyHTML += `<div class="block-tip">⚡ <strong>DAILY TIP:</strong> ${d.tip}</div>`;
+    bodyHTML += '</div>';
+
+    // Rollover badge in header
+    const rollBadge = dayRollovers.length > 0
+      ? `<span class="rollover-badge">${dayRollovers.some(r=>r.overdue)?'🚨':'↷'} ${dayRollovers.length} carried</span>`
+      : '';
+
+    card.innerHTML = `
+      <div class="day-header" onclick="toggleDay(${d.day})">
+        <div class="day-num"><span>DAY</span>${d.day}</div>
+        <div class="day-title">
+          ${d.title}
+          <span class="phase-badge">${phaseLabels[d.phase]}</span>
+          ${rollBadge}
+        </div>
+        <div class="day-meta">
+          <svg class="day-progress-ring" viewBox="0 0 44 44">
+            <circle class="ring-bg" cx="22" cy="22" r="${r}"/>
+            <circle class="ring-fill" cx="22" cy="22" r="${r}"
+              stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/>
+            <text class="ring-text" x="22" y="22">${pct}%</text>
+          </svg>
+          <span class="day-chevron">▼</span>
+        </div>
+      </div>
+      ${bodyHTML}
+    `;
+    container.appendChild(card);
+  });
+
+  // Bind regular checkboxes
+  document.querySelectorAll('.task-check:not(.rollover-check)').forEach(cb => {
+    cb.addEventListener('change', function() {
+      const day = this.dataset.day;
+      const key = this.dataset.key;
+      if (!state[`day_${day}`]) state[`day_${day}`] = {tasks:{}, open:false};
+      state[`day_${day}`].tasks[key] = this.checked;
+      saveState();
+      updateStats();
+      rerenderCard(parseInt(day));
+    });
+  });
+
+  // Bind rollover checkboxes
+  document.querySelectorAll('.task-check.rollover-check').forEach(cb => {
+    cb.addEventListener('change', function() {
+      if (this.checked) {
+        markRolloverDone(this.dataset.daykey, this.dataset.rollid);
+      }
+    });
+  });
+
+  updateStats();
+  renderRolloverSidebar();
+}
+
+function rerenderCard(dayNum) {
+  const d = DAYS.find(x=>x.day===dayNum);
+  if (!d) return;
+  const dayKey = `day_${dayNum}`;
+  const dayRollovers = (state.rollovers||{})[dayKey]||[];
+  const totalTasks = d.blocks.reduce((s,b)=>s+b.tasks.length,0) + dayRollovers.length;
+  const doneTasks = Object.values(state[dayKey]?.tasks||{}).filter(Boolean).length;
+  const pct = totalTasks > 0 ? Math.round((doneTasks/totalTasks)*100) : 0;
+  const r = 16, circ = 2*Math.PI*r;
+  const offset = circ-(pct/100)*circ;
+  const card = document.getElementById(`daycard-${dayNum}`);
+  if (!card) return;
+  const ring = card.querySelector('.ring-fill');
+  const ringText = card.querySelector('.ring-text');
+  if (ring) ring.setAttribute('stroke-dashoffset', offset.toFixed(2));
+  if (ringText) ringText.textContent = pct+'%';
+  const nativeDone = doneTasks >= d.blocks.reduce((s,b)=>s+b.tasks.length,0) && dayRollovers.length === 0;
+  if (nativeDone) card.classList.add('completed');
+  else card.classList.remove('completed');
+}
+
+function toggleDay(dayNum) {
+  const dayKey = `day_${dayNum}`;
+  if (!state[dayKey]) state[dayKey] = {tasks:{}, open:false};
+  state[dayKey].open = !state[dayKey].open;
+  saveState();
+  renderDays();
+}
+
+function filterPhase(phase, btn) {
+  currentPhase = phase;
+  document.querySelectorAll('.phase-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderDays();
+}
+
+// ============================================================
+// ROLLOVER SIDEBAR
+// ============================================================
+function renderRolloverSidebar() {
+  const body = document.getElementById('rolloverStatusBody');
+  const rollovers = state.rollovers || {};
+  const allEntries = [];
+  Object.keys(rollovers).forEach(dayKey => {
+    (rollovers[dayKey]||[]).forEach(entry => {
+      allEntries.push({dayKey, ...entry});
+    });
+  });
+
+  document.getElementById('h-rollovers').textContent = allEntries.length;
+
+  if (allEntries.length === 0) {
+    body.innerHTML = '<div style="font-size:0.8rem;color:var(--text3);font-family:\'Share Tech Mono\',monospace;">✓ No pending rolled-over tasks. Keep it up!</div>';
+    return;
+  }
+
+  const grouped = {};
+  allEntries.forEach(e => {
+    if (!grouped[e.dayKey]) grouped[e.dayKey] = [];
+    grouped[e.dayKey].push(e);
+  });
+
+  let html = '';
+  Object.keys(grouped).sort().forEach(dayKey => {
+    const dayNum = parseInt(dayKey.replace('day_',''));
+    const entries = grouped[dayKey];
+    html += `<div style="margin-bottom:12px;">
+      <div style="font-family:'Rajdhani',sans-serif;font-size:0.75rem;font-weight:600;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:6px;">Day ${dayNum}</div>`;
+    entries.forEach(e => {
+      const color = e.overdue ? 'var(--red)' : 'var(--orange)';
+      const icon = e.overdue ? '🚨' : '↷';
+      const label = e.overdue ? 'OVERDUE' : `Roll ${e.rollCount}/3`;
+      html += `<div style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
+        <div style="width:4px;height:100%;min-height:30px;background:${color};border-radius:2px;flex-shrink:0;margin-top:3px;"></div>
+        <div style="flex:1;">
+          <div style="font-size:0.68rem;color:${color};font-family:'Share Tech Mono',monospace;letter-spacing:0.5px;">${icon} FROM DAY ${e.fromDay} — ${label}</div>
+          <div style="font-size:0.78rem;color:var(--text2);margin-top:2px;line-height:1.3;">${e.text.length>60?e.text.slice(0,60)+'…':e.text}</div>
+        </div>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  body.innerHTML = html;
+}
+
+// ============================================================
+// STATS
+// ============================================================
+function updateStats() {
+  let completedDays = 0, totalTasksDone = 0, totalTasksAll = 0;
+  DAYS.forEach(d => {
+    const dayKey = `day_${d.day}`;
+    const total = d.blocks.reduce((s,b)=>s+b.tasks.length,0);
+    const done = state[dayKey] ? Object.values(state[dayKey].tasks||{}).filter(Boolean).length : 0;
+    totalTasksAll += total;
+    totalTasksDone += done;
+    if (done === total && total > 0) completedDays++;
+  });
+
+  document.getElementById('h-completed').textContent = completedDays;
+  document.getElementById('h-streak').textContent = calcStreak();
+
+  const planDay = currentPlanDay();
+  if (planDay >= 1 && planDay <= 40) {
+    const d = DAYS.find(x=>x.day===planDay);
+    if (d) {
+      const total = d.blocks.reduce((s,b)=>s+b.tasks.length,0);
+      const done = state[`day_${planDay}`] ? Object.values(state[`day_${planDay}`].tasks||{}).filter(Boolean).length : 0;
+      document.getElementById('h-tasks').textContent = total > 0 ? Math.round(done/total*100)+'%' : '-';
+    }
+  }
+
+  const pct = totalTasksAll > 0 ? Math.round((totalTasksDone/totalTasksAll)*100) : 0;
+  document.getElementById('prog-bar').style.width = pct+'%';
+  document.getElementById('prog-pct').textContent = `${completedDays} / 40 days (${pct}% tasks)`;
+}
+
+function calcStreak() {
+  let cur = 0, best = 0;
+  DAYS.forEach(d => {
+    const dayKey = `day_${d.day}`;
+    const total = d.blocks.reduce((s,b)=>s+b.tasks.length,0);
+    const done = state[dayKey] ? Object.values(state[dayKey].tasks||{}).filter(Boolean).length : 0;
+    if (done === total && total > 0) { cur++; if (cur > best) best = cur; }
+    else cur = 0;
+  });
+  if (document.getElementById('cur-streak')) {
+    document.getElementById('cur-streak').textContent = cur+'🔥';
+    document.getElementById('best-streak').textContent = best+'⚡';
+  }
+  return cur;
+}
+
+// ============================================================
+// CALENDAR
+// ============================================================
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  const title = document.getElementById('calTitle');
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  title.textContent = `${months[calViewMonth]} ${calViewYear}`;
+  grid.innerHTML = '';
+  ['S','M','T','W','T','F','S'].forEach(d => { grid.innerHTML+=`<div class="cal-dow">${d}</div>`; });
+
+  const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+  const daysInMonth = new Date(calViewYear, calViewMonth+1, 0).getDate();
+  const today = new Date();
+
+  for (let i = 0; i < firstDay; i++) grid.innerHTML+=`<div class="cal-day empty"></div>`;
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(calViewYear, calViewMonth, d);
+    const isToday = date.toDateString() === today.toDateString();
+    const isPast = date < today && !isToday;
+    const dayNum = Math.round((date - PLAN_START) / 86400000) + 1;
+    const isInPlan = dayNum >= 1 && dayNum <= 40;
+
+    let cls = 'cal-day';
+    if (isToday) cls+=' today';
+    else if (isPast) cls+=' past';
+
+    if (isInPlan) {
+      const dk = `day_${dayNum}`;
+      const d2 = DAYS.find(x=>x.day===dayNum);
+      if (d2) {
+        const total = d2.blocks.reduce((s,b)=>s+b.tasks.length,0);
+        const done = state[dk] ? Object.values(state[dk].tasks||{}).filter(Boolean).length : 0;
+        if (done === total && total > 0) cls+=' done';
+        else if (isPast && done < total) cls+=' missed';
+      }
+    }
+    grid.innerHTML+=`<div class="${cls}" title="${isInPlan?'Day '+dayNum+' of plan':''}">${d}</div>`;
+  }
+  calcStreak();
+}
+
+function prevMonth() { calViewMonth--; if(calViewMonth<0){calViewMonth=11;calViewYear--;} renderCalendar(); }
+function nextMonth() { calViewMonth++; if(calViewMonth>11){calViewMonth=0;calViewYear++;} renderCalendar(); }
+
+// ============================================================
+// QUOTES
+// ============================================================
+function rotateQuote() {
+  const el = document.getElementById('quote-text');
+  const au = document.getElementById('quote-author');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    quoteIdx = (quoteIdx+1) % QUOTES.length;
+    el.textContent = '"' + QUOTES[quoteIdx].text + '"';
+    au.textContent = QUOTES[quoteIdx].author;
+    el.style.opacity = 1;
+  }, 400);
+}
+setInterval(rotateQuote, 8000);
+
+// ============================================================
+// MIDNIGHT ROLLOVER CHECK
+// Check once on load, then schedule for next midnight
+// ============================================================
+function scheduleNextMidnightCheck() {
+  const now = new Date();
+  const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 0, 0, 5);
+  const msUntilMidnight = nextMidnight - now;
+  setTimeout(() => {
+    runRolloverCheck();
+    renderDays();
+    renderCalendar();
+    scheduleNextMidnightCheck();
+  }, msUntilMidnight);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+runRolloverCheck();
+renderDays();
+renderCalendar();
+scheduleNextMidnightCheck();
+</script>
+</body>
+</html>
